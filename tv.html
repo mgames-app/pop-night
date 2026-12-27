@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>POP! controllo TV</title>
+<style>body{margin:0;padding:24px 40px;background:#101f52;color:#fff;font:bold 24px/1.35 sans-serif}h1{font-size:34px;margin:0 0 8px;color:#ffc928}p{margin:6px 0;word-wrap:break-word}b{color:#ffc928}iframe{position:absolute;left:-3000px;top:0;width:1280px;height:720px;border:0}</style></head><body>
+<h1>POP! controllo TV</h1><p id="a">Il programma della pagina non parte: JavaScript spento o bloccato.</p><p id="b"></p><p id="c"></p><p id="d"></p><p id="e"></p><p id="f"></p>
+<script>
+// Pagina di controllo per le TV vecchie: solo istruzioni che ogni browser conosce.
+var $=function(i){return document.getElementById(i)};
+function scrivi(i,t,x){$(i).innerHTML='';var b=document.createElement('b');b.appendChild(document.createTextNode(t+': '));$(i).appendChild(b);$(i).appendChild(document.createTextNode(x))}
+scrivi('a','Browser',navigator.userAgent);
+scrivi('b','Schermo',window.innerWidth+'x'+window.innerHeight+', densita '+window.devicePixelRatio+', '+(window.isSecureContext===false?'non sicuro':'https')+', ora della TV '+new Date());
+var manca=[],prove={
+ 'let/const':'"use strict";let a=1;const b=2','frecce':'var f=()=>1','classi':'"use strict";class A{}','testi `':'var a=`x`','scomposizione':'var {a,...b}={a:1}','lista ...':'var a=[...[1]]','parametri base':'var f=function(a=1){}','for of':'for(var x of [1]){}','generatori':'function*g(){yield 1}','async':'async function f(){}','potenza **':'var a=2**2','regex u':'new RegExp("a","u")','regex y':'new RegExp("a","y")','a?.b':'var a={};a?.b'},k;
+for(k in prove){try{(0,eval)('(function(){'+prove[k]+'})()')}catch(e){manca.push(k)}}
+function c(n,v){if(!v)manca.push(n)}
+c('Promise',window.Promise);c('fetch',window.fetch);c('WebSocket',window.WebSocket);c('EventSource',window.EventSource);c('Map',window.Map);c('WeakMap',window.WeakMap);c('Proxy',window.Proxy);c('Symbol',window.Symbol);c('Reflect',window.Reflect);c('Object.assign',Object.assign);c('Array.from',Array.from);c('Array.find',[].find);c('includes',[].includes);c('URLSearchParams',window.URLSearchParams);c('crypto',window.crypto&&crypto.getRandomValues);c('crypto.subtle',window.crypto&&crypto.subtle);c('TextEncoder',window.TextEncoder);c('Intl',window.Intl);c('AudioContext',window.AudioContext||window.webkitAudioContext);c('PointerEvent',window.PointerEvent);c('serviceWorker',navigator.serviceWorker);
+var S=window.CSS&&CSS.supports?function(p,v){return CSS.supports(p,v)}:function(){return false};
+c('css grid',S('display','grid'));c('css var',S('--a','1'));c('css min()',S('width','min(1px,2px)'));c('css sticky',S('position','sticky'));
+try{localStorage.setItem('prova','1');localStorage.removeItem('prova')}catch(e){manca.push('memoria locale')}
+scrivi('c','Manca',manca.join(', ')||'niente');
+scrivi('d','Copia salvata',navigator.serviceWorker&&navigator.serviceWorker.controller?'si':'no');
+scrivi('e','Collegamento','provo...');
+try{var x=new XMLHttpRequest();x.open('GET','https://pop-night-default-rtdb.europe-west1.firebasedatabase.app/.json?shallow=true');x.onload=function(){scrivi('e','Collegamento','risponde ('+x.status+')')};x.onerror=function(){scrivi('e','Collegamento','NON risponde')};x.send()}catch(e){scrivi('e','Collegamento','errore '+e)}
+var s=0;scrivi('f','Gioco','provo ad aprirlo, attendi 20 secondi...');
+var q=document.createElement('iframe');q.src='./?controllo='+(+new Date());document.body.appendChild(q);
+var t=setInterval(function(){s++;var w=q.contentWindow,ok,m='';try{ok=w.POP_OK;var l=w.document.body?w.document.body.children:[];for(var i=0;i<l.length;i++)if(/questo browser/.test(l[i].textContent)&&l[i].tagName==='DIV')m=l[i].textContent;if(s>=20&&!m)m='fermo, stato '+w.document.readyState+', compat '+!!w.queueMicrotask+', testi '+(w.document.body?w.document.body.innerText.length:0)}catch(e){m='errore '+e}
+ if(ok||m){clearInterval(t);scrivi('f','Gioco',ok?'PARTE dopo '+s+' secondi':m);document.body.removeChild(q);
+  // la prova non lascia sulla TV una copia salvata del gioco
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)setTimeout(function(){navigator.serviceWorker.getRegistrations().then(function(r){for(var i=0;i<r.length;i++)r[i].unregister()})},1500)}},1000);
+</script></body></html>
