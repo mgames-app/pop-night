@@ -1,7 +1,7 @@
 // serve per l'installazione. Prende sempre i file dalla rete, così gli aggiornamenti arrivano subito;
 // (no-cache: GitHub altrimenti lascia per 10 minuti i file vecchi, e due telefoni avrebbero versioni diverse)
 // la copia salvata si usa solo se la rete non risponde.
-const NOME='pop-night-2';
+const NOME='pop-night-3';
 self.addEventListener('install',()=>self.skipWaiting());
 // sullo stesso indirizzo ci sono altri giochi: si tolgono solo le copie di questo
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n.startsWith('pop-night-')&&n!==NOME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
