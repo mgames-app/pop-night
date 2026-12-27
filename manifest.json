@@ -1,4 +1,1 @@
-{"id":"./","name":"POP!","short_name":"POP!","description":"Quiz per famiglie: la TV fa da tabellone, i telefoni da pulsanti.","start_url":"./","scope":"./","display":"standalone","background_color":"#1a0f33","theme_color":"#1a0f33","icons":[
-{"src":"icona-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-{"src":"icona-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-{"src":"icona-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{"id": "./", "name": "POP!", "short_name": "POP!", "description": "Quiz per famiglie: la TV fa da tabellone, i telefoni da pulsanti.", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f4506c", "theme_color": "#101f52", "icons": [{"src": "icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}], "related_applications": [{"platform": "webapp", "url": "https://mgames-app.github.io/pop-night/manifest.json"}]}
