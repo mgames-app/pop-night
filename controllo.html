@@ -25,5 +25,5 @@ var q=document.createElement('iframe');q.src='./?controllo='+(+new Date());docum
 var t=setInterval(function(){s++;var w=q.contentWindow,ok,m='';try{ok=w.POP_OK;var l=w.document.body?w.document.body.children:[];for(var i=0;i<l.length;i++)if(/questo browser/.test(l[i].textContent)&&l[i].tagName==='DIV')m=l[i].textContent;if(s>=20&&!m)m='fermo, stato '+w.document.readyState+', compat '+!!w.queueMicrotask+', testi '+(w.document.body?w.document.body.innerText.length:0)}catch(e){m='errore '+e}
  if(ok||m){clearInterval(t);scrivi('f','Gioco',ok?'PARTE dopo '+s+' secondi':m);document.body.removeChild(q);
   // la prova non lascia sulla TV una copia salvata del gioco
-  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)setTimeout(function(){navigator.serviceWorker.getRegistrations().then(function(r){for(var i=0;i<r.length;i++)r[i].unregister()})},1500)}},1000);
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)setTimeout(function(){navigator.serviceWorker.getRegistrations().then(function(r){for(var i=0;i<r.length;i++)if(/\/pop-night\/$/.test(r[i].scope))r[i].unregister()})},1500)}},1000);
 </script></body></html>
